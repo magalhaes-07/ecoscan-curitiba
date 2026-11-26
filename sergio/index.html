@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoScan Curitiba - Plataforma de Economia Circular</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
+</head>
+<body>
+  <!-- MODAL DE PERFIL INICIAL -->
+  <div id="login-modal" class="modal-overlay">
+    <div class="modal-card">
+      <span class="badge-city" style="background:#dcfce7; color:#166534;">📍 Curitiba • Smart City</span>
+      <h2 style="margin-top:8px;">Bem-vindo ao EcoScan</h2>
+      <p class="desc">Crie sua carteira digital verde para pontuar pelo seu bairro.</p>
+      <input type="text" id="input-nome" class="input-field" placeholder="Seu nome (ex: João Vitor)">
+      
+      <input list="bairros-cwb" id="input-bairro" class="input-field" placeholder="Digite seu bairro (ex: Barreirinha)">
+      <datalist id="bairros-cwb">
+        <option value="Abranches"><option value="Água Verde"><option value="Ahú"><option value="Alto Boqueirão">
+        <option value="Alto da Glória"><option value="Alto da Rua XV"><option value="Atuba"><option value="Augusta">
+        <option value="Bacacheri"><option value="Bairro Alto"><option value="Barreirinha"><option value="Batel">
+        <option value="Bigorrilho"><option value="Boa Vista"><option value="Bom Retiro"><option value="Boqueirão">
+        <option value="Butiatuvinha"><option value="Cabral"><option value="Cachoeira"><option value="Cajuru">
+        <option value="Campina do Siqueira"><option value="Campo Comprido"><option value="Campo de Santana"><option value="Capão da Imbuia">
+        <option value="Capão Raso"><option value="Cascatinha"><option value="Caximba"><option value="Centro">
+        <option value="Centro Cívico"><option value="Cidade Industrial (CIC)"><option value="Cristo Rei"><option value="Fanny">
+        <option value="Fazendinha"><option value="Ganchinho"><option value="Guabirotuba"><option value="Guaíra">
+        <option value="Hauer"><option value="Hugo Lange"><option value="Jardim Botânico"><option value="Jardim das Américas">
+        <option value="Jardim Social"><option value="Juvevê"><option value="Lamenha Pequena"><option value="Lindóia">
+        <option value="Mercês"><option value="Mossunguê"><option value="Novo Mundo"><option value="Orleans">
+        <option value="Parolin"><option value="Pilarzinho"><option value="Pinheirinho"><option value="Portão">
+        <option value="Prado Velho"><option value="Rebouças"><option value="Riviera"><option value="Santa Cândida">
+        <option value="Santa Felicidade"><option value="Santa Quitéria"><option value="Santo Inácio"><option value="São Braz">
+        <option value="São Francisco"><option value="São João"><option value="São Lourenço"><option value="São Miguel">
+        <option value="Seminário"><option value="Sítio Cercado"><option value="Taboão"><option value="Tarumã">
+        <option value="Tatuquara"><option value="Tingui"><option value="Uberaba"><option value="Umbará">
+        <option value="Vila Izabel"><option value="Vista Alegre"><option value="Xaxim">
+      </datalist>
+
+      <button onclick="entrarNoApp()" class="btn-primary">🚀 Acessar Minha Carteira</button>
+    </div>
+  </div>
+
+  <div class="app-container">
+    <!-- Cabeçalho Premium -->
+    <header class="app-header">
+      <div class="header-top">
+        <div>
+          <span class="badge-city" id="header-user-tag">📍 Curitiba • Smart City</span>
+          <h1>🌱 EcoScan</h1>
+        </div>
+        <div class="points-box">
+          <div id="user-points" class="saldo-badge">120 pts</div>
+          <span class="money-equiv" id="money-equiv">≈ R$ 6,00 em benefícios</span>
+        </div>
+      </div>
+      <!-- Barra de Nível Gamificada -->
+      <div class="xp-container">
+        <div class="xp-labels">
+          <span id="user-level">🌿 Nível 2: Guardião Verde</span>
+          <span id="xp-next">120 / 300 pts</span>
+        </div>
+        <div class="xp-bar"><div id="xp-fill" class="xp-fill" style="width: 40%;"></div></div>
+      </div>
+    </header>
+
+    <!-- Barra GPS + Status Antifraude -->
+    <div class="gps-bar">
+      <span id="gps-status">📡 GPS: Curitiba - PR</span>
+      <button onclick="ativarGPS()" class="btn-gps">Ativar GPS Real</button>
+    </div>
+
+    <!-- Menu de Abas -->
+    <nav class="tabs">
+      <button class="tab-btn active" onclick="openTab('scanner', this)">📷 Scanner</button>
+      <button class="tab-btn" onclick="openTab('mapa', this)">🗺️ Mapa CWB</button>
+      <button class="tab-btn" onclick="openTab('premios', this)">🎁 Prêmios</button>
+      <button class="tab-btn" onclick="openTab('investidor', this)">💼 Negócio</button>
+    </nav>
+
+    <!-- ABA 1: SCANNER + CHECK-IN ANTIFRAUDE + IMPACTO ESG -->
+    <section id="scanner" class="tab-content active">
+      <div class="section-head">
+        <h2>Scanner & Validação</h2>
+        <span class="tag-security">🛡️ GPS + Foto</span>
+      </div>
+      <p class="desc">Escaneie a embalagem e confirme o descarte no Ecoponto para liberar pontos e impacto ESG.</p>
+
+      <div class="scanner-box">
+        <button id="btn-camera" onclick="toggleCamera()" class="btn-primary">📸 Ligar Câmera Real</button>
+        <div id="reader"></div>
+
+        <p class="quick-label">Simulação rápida de leitura:</p>
+        <div class="quick-buttons">
+          <button onclick="registrarLeituraPendente('Garrafa PET 2L', 20, 'Plástico')">🧴 PET (+20)</button>
+          <button onclick="registrarLeituraPendente('Pilha Alcalina AA', 50, 'Eletrônico')">🔋 Pilha (+50)</button>
+          <button onclick="registrarLeituraPendente('Óleo Cozinha 900ml', 40, 'Resíduo Tóxico')">🛢️ Óleo (+40)</button>
+        </div>
+      </div>
+
+      <!-- Cartão de Validação em 2 Etapas -->
+      <div id="scanner-result" class="result-card" style="display: none;">
+        <div id="product-info"></div>
+        <div class="validation-box">
+          <p id="pending-text">⚠️ <strong>Pontos Pendentes:</strong> Valide no Ecoponto para liberar.</p>
+          <button id="btn-confirm-drop" onclick="confirmarDescarteReal()" class="btn-confirm">
+            📍 2º Validar GPS & Foto na Lixeira
+          </button>
+          <input type="file" id="foto-descarte" accept="image/*" capture="environment" style="display: none;" onchange="finalizarValidacao(event)">
+        </div>
+      </div>
+
+      <!-- Painel de Impacto Ambiental Real (ESG) -->
+      <div class="esg-grid">
+        <div class="esg-card">
+          <span>☁️ CO₂ Evitado</span>
+          <strong id="co2-total">0 g</strong>
+        </div>
+        <div class="esg-card">
+          <span>💧 Água Poupada</span>
+          <strong id="agua-total">0 L</strong>
+        </div>
+      </div>
+
+      <!-- Histórico Recente (Inicia Zerado) -->
+      <div class="card-block">
+        <h3>📋 Últimos Descartes Validados</h3>
+        <div id="history-list" class="history-list">
+          <p id="empty-history" style="font-size: 0.78rem; color: #64748b; text-align: center; padding: 6px;">
+            Nenhum descarte validado nesta sessão ainda.
+          </p>
+        </div>
+      </div>
+
+      <!-- Liga Verde Curitiba -->
+      <div class="card-block">
+        <h3>🏆 Liga Verde Curitiba (Top Bairros)</h3>
+        <div class="rank-item"><span>🥇 Água Verde</span><strong>14.820 pts</strong></div>
+        <div class="rank-item highlight"><span id="user-bairro-label">🥈 Seu Bairro (Ao Vivo)</span><strong id="bairro-pts">12.450 pts</strong></div>
+        <div class="rank-item"><span>🥉 Santa Felicidade</span><strong>11.900 pts</strong></div>
+      </div>
+    </section>
+
+    <!-- ABA 2: MAPA CWB -->
+    <section id="mapa" class="tab-content">
+      <h2>Ecopontos em Curitiba</h2>
+      <p class="desc">Pontos oficiais com geofencing ativo (raio de 50m) para liberação de pontos.</p>
+      <div id="ecopontos-list" class="list-container"></div>
+    </section>
+
+    <!-- ABA 3: PRÊMIOS -->
+    <section id="premios" class="tab-content">
+      <h2>Clube de Benefícios CWB</h2>
+      <p class="desc">Troque seus pontos por descontos e créditos reais na cidade.</p>
+      <div id="premios-list" class="list-container"></div>
+    </section>
+
+    <!-- ABA 4: PAINEL DE NEGÓCIOS & INVESTIDOR -->
+    <section id="investidor" class="tab-content">
+      <h2>Modelo de Negócio & B2B</h2>
+      <p class="desc">Monetização via créditos de logística reversa (ESG) e assinaturas de comércios parceiros.</p>
+      <div class="metrics-grid">
+        <div class="metric"><span>Usuários Ativos (Ano 1)</span><strong>15.000</strong></div>
+        <div class="metric"><span>Receita Recorrente (MRR)</span><strong>R$ 28.500</strong></div>
+        <div class="metric"><span>CAC Médio</span><strong>R$ 4,20</strong></div>
+        <div class="metric"><span>Valuation Pré-Money</span><strong>R$ 500 mil</strong></div>
+      </div>
+      <div class="sim-box">
+        <label for="aporte">Simular Aporte Anjo: <strong id="aporte-val">R$ 50.000</strong></label>
+        <input type="range" id="aporte" min="25000" max="250000" step="25000" value="50000" oninput="simularAporte(this.value)">
+        <p id="equity-res">Participação: <strong>10% Equity</strong> | Payback est.: <strong>14 meses</strong></p>
+        <button onclick="fecharInvestimento()" class="btn-primary" style="margin-top:12px;">🤝 Gerar Termo de Intenção</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
